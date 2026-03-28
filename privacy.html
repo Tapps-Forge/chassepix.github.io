@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Chassepix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #0A0908;
+      --chamber: #111010;
+      --surface: #1A1917;
+      --lift: #242220;
+      --amber: #D4882A;
+      --amber-dim: rgba(212, 136, 42, 0.12);
+      --amber-border: rgba(212, 136, 42, 0.20);
+      --text-primary: #F7F3EC;
+      --text-secondary: rgba(247, 243, 236, 0.60);
+      --text-tertiary: rgba(247, 243, 236, 0.35);
+      --border: rgba(247, 243, 236, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--void);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(212,136,42,0.04) 0%, transparent 60%),
+        var(--void);
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 64px;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .wordmark {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 8vw, 56px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.15s; }
+    section:nth-child(3) { animation-delay: 0.22s; }
+    section:nth-child(4) { animation-delay: 0.29s; }
+    section:nth-child(5) { animation-delay: 0.36s; }
+    section:nth-child(6) { animation-delay: 0.43s; }
+    section:nth-child(7) { animation-delay: 0.50s; }
+    section:nth-child(8) { animation-delay: 0.57s; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      list-style: none;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul li:last-child {
+      border-bottom: none;
+    }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* Third-party card */
+    .sdk-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .sdk-item {
+      background: var(--chamber);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sdk-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      padding-top: 2px;
+    }
+
+    .sdk-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .sdk-link {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      margin-top: 4px;
+      transition: color 0.15s;
+    }
+
+    .sdk-link:hover {
+      color: var(--amber);
+    }
+
+    /* Contact block */
+    .contact-block {
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 20px;
+    }
+
+    .contact-block p {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .contact-email {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--amber);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .footer-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 48px 24px 80px;
+      }
+      .sdk-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <span class="wordmark">Chassepix · tapps forge</span>
+      <h1>Privacy <em>Policy</em></h1>
+      <div class="meta">
+        <span>Effective: March 28, 2026</span>
+        <span>Last updated: March 28, 2026</span>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>Chassepix is a photography challenge app developed by TaPps Forge. We built it to be as private as possible — the app works fully offline, stores all data locally on your device, and does not require an account.</p>
+      <p>This policy explains what data is collected, why, and how it is handled.</p>
+    </section>
+
+    <section>
+      <h2>Data we do not collect</h2>
+      <ul>
+        <li>We do not collect your name, email address, or any personal identifiers</li>
+        <li>We do not store photos on our servers — photos never leave your device</li>
+        <li>We do not have user accounts or registration</li>
+        <li>We do not sell your data to any third party</li>
+        <li>Challenge history and settings are stored locally on your device only</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Data collected by third-party services</h2>
+      <p>Chassepix integrates the following third-party SDKs that may collect data independently under their own privacy policies:</p>
+
+      <div class="sdk-grid">
+        <div class="sdk-item">
+          <span class="sdk-name">Google AdMob</span>
+          <div>
+            <div class="sdk-desc">Serves ads to free users. May collect device identifiers, IP address, and ad interaction data to serve contextual or personalised advertising. On iOS, requires App Tracking Transparency consent.</div>
+            <a class="sdk-link" href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy →</a>
+          </div>
+        </div>
+        <div class="sdk-item">
+          <span class="sdk-name">RevenueCat</span>
+          <div>
+            <div class="sdk-desc">Manages in-app purchases and Pro unlock validation. Collects purchase receipts and device identifiers to verify and restore purchases.</div>
+            <a class="sdk-link" href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy →</a>
+          </div>
+        </div>
+        <div class="sdk-item">
+          <span class="sdk-name">image_picker</span>
+          <div>
+            <div class="sdk-desc">Used to select a photo from your gallery when creating a share card. Access is requested at the moment of use. The photo is processed locally and never uploaded.</div>
+          </div>
+        </div>
+        <div class="sdk-item">
+          <span class="sdk-name">url_launcher</span>
+          <div>
+            <div class="sdk-desc">Opens external links (Amazon affiliate gear recommendations) in your device browser. No data is transmitted by the app when opening these links.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Photo library access</h2>
+      <p>Chassepix requests access to your photo library only when you choose to create a share card. The selected photo is used locally to generate the card image and is never uploaded to any server.</p>
+      <p>You can revoke this permission at any time in your device Settings.</p>
+    </section>
+
+    <section>
+      <h2>Purchases</h2>
+      <p>The Chassepix Pro unlock is a one-time purchase processed by Google Play or the Apple App Store. Payment data is handled entirely by the respective platform and never by TaPps Forge. RevenueCat is used solely to verify and restore purchase status.</p>
+    </section>
+
+    <section>
+      <h2>Children's privacy</h2>
+      <p>Chassepix is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided personal information, please contact us so we can address it promptly.</p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>We may update this privacy policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the app after any changes constitutes acceptance of the updated policy.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions about this privacy policy or your data?</p>
+      <div class="contact-block">
+        <p>Reach us at</p>
+        <a class="contact-email" href="mailto:hello@tappsforge.com">hello@tappsforge.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-tagline">Chasser la lumière.</div>
+      <div class="footer-meta">© 2026 TaPps Forge · Chassepix · All rights reserved</div>
+    </footer>
+
+  </div>
+</body>
+</html>
