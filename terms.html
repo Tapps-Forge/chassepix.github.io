@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos de Uso / Terms of Use — Chassepix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #0A0908;
+      --chamber: #111010;
+      --surface: #1A1917;
+      --amber: #D4882A;
+      --amber-dim: rgba(212, 136, 42, 0.12);
+      --amber-border: rgba(212, 136, 42, 0.20);
+      --text-primary: #F7F3EC;
+      --text-secondary: rgba(247, 243, 236, 0.60);
+      --text-tertiary: rgba(247, 243, 236, 0.35);
+      --border: rgba(247, 243, 236, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      background: var(--void);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse 60% 40% at 20% 90%, rgba(212,136,42,0.04) 0%, transparent 60%), var(--void);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* Lang switcher */
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .lang-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      border-color: var(--amber-border);
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    header {
+      margin-bottom: 64px;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+    }
+
+    .wordmark {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 8vw, 56px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    h1 em { font-style: italic; color: var(--amber); }
+
+    .meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+
+    section { margin-bottom: 48px; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    section:nth-child(1) { animation-delay: 0.10s; }
+    section:nth-child(2) { animation-delay: 0.17s; }
+    section:nth-child(3) { animation-delay: 0.24s; }
+    section:nth-child(4) { animation-delay: 0.31s; }
+    section:nth-child(5) { animation-delay: 0.38s; }
+    section:nth-child(6) { animation-delay: 0.45s; }
+    section:nth-child(7) { animation-delay: 0.52s; }
+    section:nth-child(8) { animation-delay: 0.59s; }
+    section:nth-child(9) { animation-delay: 0.66s; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    p { color: var(--text-secondary); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    .highlight-block {
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 20px;
+    }
+
+    .highlight-block p { color: var(--text-secondary); margin-bottom: 8px; }
+    .highlight-block p:last-child { margin-bottom: 0; }
+
+    .contact-email {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--amber);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-email:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .footer-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 48px 24px 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+
+    <header>
+      <span class="wordmark">Chassepix · tapps forge</span>
+      <h1>Términos <em>de Uso</em></h1>
+      <div class="meta">
+        <span>Vigente desde: 30 de marzo de 2026</span>
+        <span>Última actualización: 30 de marzo de 2026</span>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- ESPAÑOL -->
+    <div class="lang-section active" id="lang-es">
+
+      <section>
+        <h2>Aceptación de los términos</h2>
+        <p>Al descargar, instalar o usar Chassepix, aceptas estos Términos de Uso en su totalidad. Si no estás de acuerdo con alguno de ellos, no uses la aplicación.</p>
+        <p>Chassepix es desarrollada por TaPps Forge. Estos términos rigen tu relación con la aplicación y con TaPps Forge como desarrollador.</p>
+      </section>
+
+      <section>
+        <h2>Descripción del servicio</h2>
+        <p>Chassepix es una aplicación móvil de retos fotográficos que genera combinaciones aleatorias de tema, técnica y equipo para ayudarte a practicar y mejorar tu fotografía. La app funciona completamente sin conexión y no requiere registro ni cuenta de usuario.</p>
+      </section>
+
+      <section>
+        <h2>Uso permitido</h2>
+        <p>Puedes usar Chassepix para uso personal y no comercial. Queda expresamente prohibido:</p>
+        <ul>
+          <li>Copiar, modificar, distribuir o realizar ingeniería inversa de la aplicación</li>
+          <li>Usar la aplicación con fines ilegales o que infrinjan derechos de terceros</li>
+          <li>Intentar eludir los mecanismos de compra o desbloqueo Pro</li>
+          <li>Revender o sublicenciar el acceso a la aplicación</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Compras y Pro Unlock</h2>
+        <p>Chassepix ofrece una compra única opcional ("Chassepix Pro") que desbloquea funcionalidades adicionales: eliminación de anuncios, historial ilimitado y configuración personalizada de equipo.</p>
+        <ul>
+          <li>Las compras se procesan a través de Google Play y están sujetas a sus términos y condiciones</li>
+          <li>TaPps Forge no almacena datos de pago — el procesamiento lo realiza Google íntegramente</li>
+          <li>Las compras son no reembolsables salvo lo exigido por la legislación aplicable</li>
+          <li>El acceso Pro puede restaurarse en cualquier momento desde la app sin coste adicional</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Propiedad intelectual</h2>
+        <p>Todo el contenido de Chassepix — incluyendo el diseño, iconografía, textos, temas, técnicas y código — es propiedad de TaPps Forge o de sus licenciantes y está protegido por las leyes de propiedad intelectual aplicables.</p>
+        <p>La compra de Chassepix Pro no transfiere ningún derecho de propiedad intelectual. Se concede únicamente una licencia de uso personal, no exclusiva y no transferible.</p>
+      </section>
+
+      <section>
+        <h2>Contenido de terceros</h2>
+        <p>Chassepix puede mostrar publicidad de terceros (Google AdMob) y enlaces de afiliados (Amazon Associates). TaPps Forge no es responsable del contenido, productos o servicios de estos terceros. El uso de dichos servicios está sujeto a sus propios términos y políticas.</p>
+      </section>
+
+      <section>
+        <h2>Limitación de responsabilidad</h2>
+        <p>Chassepix se proporciona "tal cual" sin garantías de ningún tipo. TaPps Forge no garantiza que la aplicación esté libre de errores, interrupciones o que sea adecuada para un propósito específico.</p>
+        <p>En la máxima medida permitida por la ley, TaPps Forge no será responsable de daños indirectos, incidentales, especiales o consecuentes derivados del uso o la imposibilidad de uso de la aplicación.</p>
+      </section>
+
+      <section>
+        <h2>Modificaciones</h2>
+        <p>TaPps Forge se reserva el derecho de modificar estos términos en cualquier momento. Los cambios se comunicarán actualizando la fecha en esta página. El uso continuado de la aplicación tras la publicación de cambios implica la aceptación de los nuevos términos.</p>
+        <p>TaPps Forge también puede modificar, suspender o discontinuar la aplicación en cualquier momento sin previo aviso.</p>
+      </section>
+
+      <section>
+        <h2>Ley aplicable</h2>
+        <p>Estos términos se rigen por la legislación española. Cualquier disputa se someterá a la jurisdicción exclusiva de los tribunales de España, sin perjuicio de los derechos que como consumidor te correspondan según la normativa europea aplicable.</p>
+      </section>
+
+      <section>
+        <h2>Contacto</h2>
+        <p>Para cualquier consulta sobre estos términos:</p>
+        <div class="highlight-block">
+          <p>Escríbenos a</p>
+          <a class="contact-email" href="mailto:hello@tappsforge.com">hello@tappsforge.com</a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ENGLISH -->
+    <div class="lang-section" id="lang-en">
+
+      <section>
+        <h2>Acceptance of Terms</h2>
+        <p>By downloading, installing, or using Chassepix, you agree to these Terms of Use in their entirety. If you disagree with any of them, please do not use the application.</p>
+        <p>Chassepix is developed by TaPps Forge. These terms govern your relationship with the application and with TaPps Forge as developer.</p>
+      </section>
+
+      <section>
+        <h2>Description of Service</h2>
+        <p>Chassepix is a mobile photography challenge app that generates random combinations of theme, technique, and gear to help you practice and improve your photography. The app works fully offline and requires no registration or user account.</p>
+      </section>
+
+      <section>
+        <h2>Permitted Use</h2>
+        <p>You may use Chassepix for personal, non-commercial purposes. The following are expressly prohibited:</p>
+        <ul>
+          <li>Copying, modifying, distributing, or reverse engineering the application</li>
+          <li>Using the application for illegal purposes or in ways that infringe third-party rights</li>
+          <li>Attempting to circumvent the purchase or Pro unlock mechanisms</li>
+          <li>Reselling or sublicensing access to the application</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Purchases and Pro Unlock</h2>
+        <p>Chassepix offers an optional one-time purchase ("Chassepix Pro") that unlocks additional features: ad removal, unlimited history, and custom gear configuration.</p>
+        <ul>
+          <li>Purchases are processed through Google Play and subject to their terms and conditions</li>
+          <li>TaPps Forge does not store payment data — processing is handled entirely by Google</li>
+          <li>Purchases are non-refundable except as required by applicable law</li>
+          <li>Pro access can be restored at any time from within the app at no additional cost</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Intellectual Property</h2>
+        <p>All content in Chassepix — including design, iconography, text, themes, techniques, and code — is the property of TaPps Forge or its licensors and is protected by applicable intellectual property laws.</p>
+        <p>Purchasing Chassepix Pro does not transfer any intellectual property rights. Only a personal, non-exclusive, non-transferable license to use the application is granted.</p>
+      </section>
+
+      <section>
+        <h2>Third-Party Content</h2>
+        <p>Chassepix may display third-party advertising (Google AdMob) and affiliate links (Amazon Associates). TaPps Forge is not responsible for the content, products, or services of these third parties. Use of such services is subject to their own terms and policies.</p>
+      </section>
+
+      <section>
+        <h2>Limitation of Liability</h2>
+        <p>Chassepix is provided "as is" without warranties of any kind. TaPps Forge does not guarantee that the application will be free of errors, interruptions, or that it will be suitable for any particular purpose.</p>
+        <p>To the maximum extent permitted by law, TaPps Forge shall not be liable for indirect, incidental, special, or consequential damages arising from the use or inability to use the application.</p>
+      </section>
+
+      <section>
+        <h2>Modifications</h2>
+        <p>TaPps Forge reserves the right to modify these terms at any time. Changes will be communicated by updating the date on this page. Continued use of the application after changes are posted constitutes acceptance of the new terms.</p>
+        <p>TaPps Forge may also modify, suspend, or discontinue the application at any time without prior notice.</p>
+      </section>
+
+      <section>
+        <h2>Governing Law</h2>
+        <p>These terms are governed by Spanish law. Any dispute shall be subject to the exclusive jurisdiction of the courts of Spain, without prejudice to your rights as a consumer under applicable European regulations.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>For any questions about these terms:</p>
+        <div class="highlight-block">
+          <p>Reach us at</p>
+          <a class="contact-email" href="mailto:hello@tappsforge.com">hello@tappsforge.com</a>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <div class="footer-tagline">Chasser la lumière.</div>
+      <div class="footer-meta">© 2026 TaPps Forge · Chassepix · All rights reserved</div>
+    </footer>
+
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+      event.target.classList.add('active');
+      document.querySelector('h1').innerHTML = lang === 'es' ? 'Términos <em>de Uso</em>' : 'Terms <em>of Use</em>';
+    }
+  </script>
+</body>
+</html>
